@@ -7,7 +7,6 @@ extern crate alloc;
 #[macro_use]
 mod vga;
 mod util;
-mod music;
 mod memory;
 mod interrupts;
 
@@ -18,13 +17,14 @@ pub extern fn rust_main(multiboot_addr: usize) {
     memory::init(multiboot_addr);
     interrupts::init();
 
-    music::play_songs();
     println!("Loop reached");
+
     util::hlt_loop()
 }
 
 use core::panic::PanicInfo;
 #[panic_handler]
-fn panic(_: &PanicInfo) -> ! { 
+fn panic(info: &PanicInfo) -> ! { 
+    println!("\nPANIC: {}", info);
     util::hlt_loop()
 }

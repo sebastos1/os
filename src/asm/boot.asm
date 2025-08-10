@@ -35,7 +35,18 @@ paging:                           ; Initialize page table mappings
     mov eax, 0x200000             ; 2MiB pages
     mul ecx                       ; 2MiB * i for addr
     or eax, 0b10000011            ; present + writable + huge page
+
+    ; chunk 2 is a 2mb guard page
+    cmp ecx, 2
+    je .skip_guard
+
     mov [p2_table + ecx * 8], eax ; Map entry to page
+    jmp .next
+
+.skip_guard:
+    ; skips guard page
+
+.next:
     inc ecx                       ; i++
     cmp ecx, 512                  ; Check if mapped, or
     jne .map_p2                   ; loop if not
