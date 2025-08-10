@@ -1,19 +1,19 @@
 #![no_std]
 #![feature(abi_x86_interrupt)]
 
-extern crate rlibc;
 extern crate alloc;
+extern crate rlibc;
 
 #[macro_use]
 mod vga;
-mod util;
-mod memory;
 mod interrupts;
+mod memory;
+mod util;
 
 #[no_mangle]
-pub extern fn rust_main(multiboot_addr: usize) {
+pub extern "C" fn rust_main(multiboot_addr: usize) {
     vga::clear_screen();
-    util::init();    
+    util::init();
     memory::init(multiboot_addr);
     interrupts::init();
 
@@ -24,7 +24,7 @@ pub extern fn rust_main(multiboot_addr: usize) {
 
 use core::panic::PanicInfo;
 #[panic_handler]
-fn panic(info: &PanicInfo) -> ! { 
+fn panic(info: &PanicInfo) -> ! {
     println!("\nPANIC: {}", info);
     util::hlt_loop()
 }

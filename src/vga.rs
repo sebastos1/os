@@ -1,7 +1,7 @@
-use core::fmt;
-use spin::Mutex;
 use crate::util::outb;
+use core::fmt;
 use lazy_static::lazy_static;
+use spin::Mutex;
 
 const VGA_WIDTH: usize = 80;
 const VGA_HEIGHT: usize = 25;
@@ -23,8 +23,22 @@ struct Buffer {
 #[allow(unused)]
 #[repr(u8)]
 pub enum Color {
-    Black, Blue, Green, Cyan, Red, Magenta, Brown, LightGrey, DarkGrey, 
-    LightBlue, LightGreen, LightCyan, LightRed, Pink, Yellow, White,
+    Black,
+    Blue,
+    Green,
+    Cyan,
+    Red,
+    Magenta,
+    Brown,
+    LightGrey,
+    DarkGrey,
+    LightBlue,
+    LightGreen,
+    LightCyan,
+    LightRed,
+    Pink,
+    Yellow,
+    White,
 }
 
 #[derive(Clone, Copy)]
@@ -69,7 +83,7 @@ impl Writer {
                 }
                 self.buffer.chars[self.row][self.column] = VgaEntry {
                     character: byte,
-                    color: self.color
+                    color: self.color,
                 };
                 self.column += 1;
             }

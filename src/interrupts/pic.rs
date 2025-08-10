@@ -11,7 +11,11 @@ struct Pic {
 
 impl Pic {
     const fn new(offset: u8, command_port: u16, data_port: u16) -> Pic {
-        Pic { offset, command_port, data_port }
+        Pic {
+            offset,
+            command_port,
+            data_port,
+        }
     }
 
     fn handles_interrupt(&self, index: u8) -> bool {

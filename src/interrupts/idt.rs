@@ -1,10 +1,10 @@
-use core::arch::asm;
+use super::gdt::{SegmentSelector, DOUBLE_FAULT_IST_INDEX, GDT};
 use super::handlers;
 use super::pic::PIC_OFFSET;
-use lazy_static::lazy_static;
+use super::{Address, TablePointer};
+use core::arch::asm;
 use core::ops::{Index, IndexMut};
-use super::{TablePointer, Address};
-use super::gdt::{SegmentSelector, DOUBLE_FAULT_IST_INDEX, GDT};
+use lazy_static::lazy_static;
 
 #[derive(Debug, Clone, Copy)]
 #[repr(u8)]
@@ -102,10 +102,14 @@ pub fn init() {
         static ref IDT: Idt = {
             let mut idt = Idt::new();
             set_handler!(idt[InterruptIndex::Timer], handlers::timer_interrupt);
-            set_handler!(idt[InterruptIndex::DoubleFault], handlers::double_fault).with_ist_index(DOUBLE_FAULT_IST_INDEX);
+            set_handler!(idt[InterruptIndex::DoubleFault], handlers::double_fault)
+                .with_ist_index(DOUBLE_FAULT_IST_INDEX);
             set_handler!(idt[InterruptIndex::Keyboard], handlers::keyboard_interrupt);
             set_handler!(idt[InterruptIndex::DivideError], handlers::divide_error);
-            set_handler!(idt[InterruptIndex::GeneralProtectionFault], handlers::general_protection_fault);
+            set_handler!(
+                idt[InterruptIndex::GeneralProtectionFault],
+                handlers::general_protection_fault
+            );
             set_handler!(idt[InterruptIndex::PageFault], handlers::page_fault);
             set_handler!(idt[InterruptIndex::InvalidOpcode], handlers::invalid_opcode);
             set_handler!(idt[InterruptIndex::Breakpoint], handlers::breakpoint);

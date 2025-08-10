@@ -2,10 +2,10 @@ use core::arch::asm;
 use core::sync::atomic::AtomicU32;
 
 mod gdt;
-mod pic;
-mod idt;
 mod handlers;
+mod idt;
 mod keyboard;
+mod pic;
 pub mod stack_frame;
 
 static SYSTEM_TICKS: AtomicU32 = AtomicU32::new(0);
@@ -27,5 +27,7 @@ pub fn init() {
     idt::init();
 
     // enable interrupts
-    unsafe { asm!("sti", options(preserves_flags, nostack)); }
+    unsafe {
+        asm!("sti", options(preserves_flags, nostack));
+    }
 }

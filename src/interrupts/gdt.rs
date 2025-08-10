@@ -1,8 +1,8 @@
-use core::arch::asm;
+use super::{Address, TablePointer};
 use bit_field::BitField;
-use lazy_static::lazy_static;
+use core::arch::asm;
 use core::mem::{size_of, zeroed};
-use super::{TablePointer, Address};
+use lazy_static::lazy_static;
 
 pub const DOUBLE_FAULT_IST_INDEX: usize = 0;
 
@@ -108,7 +108,7 @@ impl Gdt {
                 let index = self.push(value_low);
                 self.push(value_high);
                 index
-            },
+            }
         };
         SegmentSelector::new(index as u16)
     }

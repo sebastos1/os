@@ -1,14 +1,15 @@
 mod heap_allocator;
 
-use spin::Mutex;
 use heap_allocator::{HeapAllocator, LockedHeap};
 use multiboot2::{BootInformation, BootInformationHeader};
+use spin::Mutex;
 
 #[global_allocator]
 pub static HEAP_ALLOCATOR: LockedHeap = LockedHeap(Mutex::new(HeapAllocator::new()));
 
 pub fn init(multiboot_addr: usize) {
-    let boot_info = unsafe { BootInformation::load(multiboot_addr as *const BootInformationHeader).unwrap() };
+    let boot_info =
+        unsafe { BootInformation::load(multiboot_addr as *const BootInformationHeader).unwrap() };
     let kernel_end = boot_info.end_address();
 
     let kernel_end_page = crate::util::align_up(kernel_end, 2 * 1024 * 1024); // ends at 4mib
